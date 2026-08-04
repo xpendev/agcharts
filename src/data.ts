@@ -178,21 +178,22 @@ export const numericSeries: NumericPoint[] = [
   { x: 110, yA: 55, yB: 20 },
 ];
 
-/** 同期デモ用の第2系列（同じ月カテゴリ） */
-export type SyncMetric = {
-  month: string;
-  revenue: number;
-  cost: number;
-};
+/** 同期デモ用（同じ月カテゴリ・指標はチャートごとに異なる） */
+export type SyncSalesPoint = { month: string; sales: number };
+export type SyncVisitorsPoint = { month: string; visitors: number };
+export type SyncConversionsPoint = { month: string; conversions: number };
 
-export const syncSeriesA: SyncMetric[] = monthlyMetrics.map((row, i) => ({
+export const syncSales: SyncSalesPoint[] = monthlyMetrics.map((row) => ({
   month: row.month,
-  revenue: row.sales,
-  cost: 200 + ((i * 47) % 180),
+  sales: row.sales,
 }));
 
-export const syncSeriesB: SyncMetric[] = monthlyMetrics.map((row, i) => ({
+export const syncVisitors: SyncVisitorsPoint[] = monthlyMetrics.map((row) => ({
   month: row.month,
-  revenue: Math.round(row.conversions * 1.2),
-  cost: 150 + ((i * 31) % 220),
+  visitors: row.visitors,
+}));
+
+export const syncConversions: SyncConversionsPoint[] = monthlyMetrics.map((row) => ({
+  month: row.month,
+  conversions: row.conversions,
 }));

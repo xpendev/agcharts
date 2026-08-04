@@ -1,4 +1,4 @@
-# AG Charts 評価ドキュメント（折れ線グラフ）
+﻿# AG Charts 評価ドキュメント（折れ線グラフ）
 
 対象パッケージ:
 
@@ -9,45 +9,52 @@
 | `ag-charts-react` | React ラッパー（`AgCharts`） |
 
 評価バージョン: **v12.3.1**  
-シリーズ: **`type: 'line'` 中心**（複合デモのみ bar を含む）
+シリーズ: **`type: 'line'` 中心**
 
-公式: [Line Series](https://www.ag-grid.com/charts/javascript/line-series/) / [Community vs Enterprise](https://www.ag-grid.com/charts/react/community-vs-enterprise/)
+公式: [Line Series](https://www.ag-grid.com/charts/javascript/line-series/) / [Key Features](https://www.ag-grid.com/charts/react/key-features/) / [Community vs Enterprise](https://www.ag-grid.com/charts/react/community-vs-enterprise/)
 
-**初めての方向け（上長説明用）:** [`GUIDE_FOR_BEGINNERS.md`](./GUIDE_FOR_BEGINNERS.md)
+**初めての方向け:** [`GUIDE_FOR_BEGINNERS.md`](./GUIDE_FOR_BEGINNERS.md)  
+**できること一覧表:** [`LINE_CAPABILITIES.md`](./LINE_CAPABILITIES.md)
 
 ---
 
 ## 1. 本サンプルについて
 
-折れ線の表現デモです。以前除外していた時系列軸・数値X軸・同期・アノテーション等も、確認用に含めています。
+折れ線（一本）から始め、次の順で確認します。
 
-各デモはチェックで項目表示を切り替えられ、**グラフ / 数表**タブで表示切替できます。
+1. **固有**（#1〜#8）折れ線シリーズ専用
+2. **共通**（#9〜#18）軸・操作など、折れ線以外でも使える機能
+
+親は `src/App.tsx`（タブ・PNG / クリップボード）。  
+各デモは `src/charts/*.N.tsx`（意味上の #N。ファイル名に `#` は使えないため `.N` 形式）。
 
 ---
 
 ## 2. デモ一覧
 
-| タブ | 内容 | Tier |
-|---|---|---|
-| 複数系列 + 操作 | 5系列・1〜12月・年度選択（5年）・Zoom/Navigator/Crosshair | Enterprise |
-| マーカー・線種 | 形状・破線・副軸 | Community |
-| 補間 | linear / smooth / step | Community |
-| 副軸 | 売上 × 訪問者 | Community |
-| 欠損値 | ギャップ vs connectMissingData | Community |
-| 閾値ライン | crossLines | Community |
-| 誤差範囲 | errorBar | Enterprise |
-| 時系列軸 | Date + `unit-time`・気温/湿度・副軸・Zoom/Navigator | Community（+ Enterprise 操作） |
-| 数値X軸 | 連続 number 軸上の折れ線 | Community |
-| ツールチップ・テーマ | tooltip.renderer + theme palette | Community |
-| コンテキストメニュー | 右クリックカスタム項目 + Zoom | Enterprise |
-| アノテーション | annotations + 初期 horizontal-line + Zoom | Enterprise |
-| 同期 | 2チャート sync（x軸・zoom） | Enterprise |
-| 複合（棒+線） | bar + line（折れ線確認用に棒を含む） | Community |
-
-※時系列軸・数値X軸・ツールチップ・コンテキストメニュー・アノテーション・同期・複合は、以前除外または未デモだった項目を確認用に追加したものです。
+| # | タブ | 区分 | Tier | ファイル |
+|---|---|---|---|---|
+| 1 | 折れ線（一本） | 固有 | Community | `SingleLine.1.tsx` |
+| 2 | マーカー | 固有 | Community | `WithMarkers.2.tsx` |
+| 3 | 線種 | 固有 | Community | `WithStroke.3.tsx` |
+| 4 | 補間 | 固有 | Community | `WithInterpolation.4.tsx` |
+| 5 | ラベル | 固有 | Community | `WithLabels.5.tsx` |
+| 6 | 欠損値 | 固有 | Community | `WithMissingData.6.tsx` |
+| 7 | 誤差範囲 | 固有 | Enterprise | `WithErrorBars.7.tsx` |
+| 8 | 折れ線（複数・6系列） | 固有 | Community | `MultiLine.8.tsx` |
+| 9 | 閾値ライン | 共通 | Community | `WithThreshold.9.tsx` |
+| 10 | 副軸 | 共通 | Community | `WithDualAxis.10.tsx` |
+| 11 | 時系列軸 | 共通 | Community | `WithTimeAxis.11.tsx` |
+| 12 | 数値X軸 | 共通 | Community | `WithNumberX.12.tsx` |
+| 13 | ツールチップ | 共通 | Community | `WithTooltip.13.tsx` |
+| 14 | テーマ | 共通 | Community | `WithTheme.14.tsx` |
+| 15 | Zoom | 共通 | Enterprise | `WithZoomNavCrosshair.15.tsx` |
+| 16 | コンテキストメニュー | 共通 | Enterprise | `WithContextMenu.16.tsx` |
+| 17 | アノテーション | 共通 | Enterprise | `WithAnnotations.17.tsx` |
+| 18 | 同期 | 共通 | Enterprise | `WithSync.18.tsx` |
 
 データ: `src/data.ts`  
-チャート: `src/App.tsx`
+レジストリ: `src/charts/registry.ts`
 
 ---
 
@@ -63,11 +70,10 @@ npm run dev
 ## 4. 参考リンク
 
 - [Line Series](https://www.ag-grid.com/charts/javascript/line-series/)
+- [Key Features](https://www.ag-grid.com/charts/react/key-features/)
 - [Zoom](https://www.ag-grid.com/charts/javascript/zoom/)
 - [Navigator](https://www.ag-grid.com/charts/javascript/navigator/)
 - [Error Bars](https://www.ag-grid.com/charts/javascript/error-bars/)
-- [Time Axis](https://www.ag-grid.com/charts/javascript/axes-types/#unit-time)
 - [Annotations](https://www.ag-grid.com/charts/javascript/annotations/)
-- [Context Menu](https://www.ag-grid.com/charts/javascript/context-menu/)
 - [Synchronization](https://www.ag-grid.com/charts/javascript/sync/)
 - [Community vs Enterprise](https://www.ag-grid.com/charts/react/community-vs-enterprise/)
