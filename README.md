@@ -7,8 +7,6 @@ npm install
 npm run dev
 ```
 
-- できること一覧: [`docs/LINE_CAPABILITIES.md`](./docs/LINE_CAPABILITIES.md)
-- はじめての方向け: [`docs/GUIDE_FOR_BEGINNERS.md`](./docs/GUIDE_FOR_BEGINNERS.md)
-- 評価メモ: [`docs/EVALUATION.md`](./docs/EVALUATION.md)
+できること一覧: [`docs/できること.md`](./docs/できること.md)
 
-各デモは `src/charts/*.N.tsx`（#N 相当）。親は `src/App.tsx`（タブ・PNG / コピー）。
+各デモは `src/charts/*.N.tsx`（#N 相当）。親は `src/App.tsx`。
