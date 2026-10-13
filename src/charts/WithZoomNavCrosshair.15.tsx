@@ -15,7 +15,15 @@ export default forwardRef<AgChartInstance, ChartDemoProps>(function ChartDemo(_p
     title: { text: 'Zoom' },
     data: monthlyMetrics,
     animation: { enabled: true },
-    zoom: { enabled: true, axes: 'x' },
+    zoom: {
+      enabled: true,
+      axes: 'x',
+      enableScrolling: false, // ホイールで拡大
+      enablePanning: false, //  拡大中にドラッグで移動可否
+      enableSelecting: false, // 範囲をドラッグして拡大
+      enableDoubleClickToReset: false, //  ダブルクリックで全体表示に戻す
+      buttons: { enabled: false }, // 拡大・縮小ボタン
+    },
     navigator: { enabled: true, miniChart: { enabled: true } },
     series: [
       {
