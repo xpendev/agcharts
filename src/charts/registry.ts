@@ -22,6 +22,7 @@ import WithZoomNavCrosshair from './WithZoomNavCrosshair.15';
 import WithContextMenu from './WithContextMenu.16';
 import WithAnnotations from './WithAnnotations.17';
 import WithSync from './WithSync.18';
+import WithHoverReadout from './WithHoverReadout.19';
 
 export const chartRegistry: Record<ChartId, ChartDemoComponent> = {
   'single-line': SingleLine,
@@ -42,4 +43,5 @@ export const chartRegistry: Record<ChartId, ChartDemoComponent> = {
   'context-menu': WithContextMenu,
   annotations: WithAnnotations,
   sync: WithSync,
+  'hover-readout': WithHoverReadout,
 };

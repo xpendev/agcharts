@@ -22,7 +22,8 @@ export type ChartId =
   | 'zoom-nav-crosshair'
   | 'context-menu'
   | 'annotations'
-  | 'sync';
+  | 'sync'
+  | 'hover-readout';
 
 export type ChartMeta = {
   id: ChartId;
@@ -65,6 +66,7 @@ export const chartMeta: ChartMeta[] = [
   { id: 'context-menu', n: 16, label: 'コンテキストメニュー', description: '右クリックメニュー', kind: 'common', tier: 'Enterprise' },
   { id: 'annotations', n: 17, label: 'アノテーション', description: '画面上への書き込み', kind: 'common', tier: 'Enterprise' },
   { id: 'sync', n: 18, label: '同期', description: '異なる指標3チャートの Zoom 連動', kind: 'common', tier: 'Enterprise' },
+  { id: 'hover-readout', n: 19, label: 'ホバー値', description: '縦線位置の各系列の値を別領域へ表示', kind: 'common', tier: 'Community' },
 ];
 
 export const kindLabel: Record<ChartKind, string> = {
