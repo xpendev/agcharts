@@ -15,10 +15,28 @@ export default forwardRef<AgChartInstance, ChartDemoProps>(function ChartDemo(_p
     title: { text: 'アノテーション' },
     data: monthlyMetrics,
     animation: { enabled: true },
-    annotations: { enabled: true },
-    initialState: {
-      annotations: [{ type: 'horizontal-line', value: 500 }],
+    annotations: { 
+      enabled: true,
+      toolbar: {
+        buttons: [
+          { icon: 'text-annotation', value: 'text-menu' },
+        ],
+      }
     },
+    // initialState: {
+    //   annotations: [{ type: 'horizontal-line', value: 500 }],
+    // },
+    // initialState: {
+    //   annotations: [
+    //     {
+    //       type: "note",
+    //       x: "6月",
+    //       y: 500,
+    //       text: "End of summer dip recovered",
+    //       fontSize: 12,
+    //     },
+    //   ],
+    // },
     series: [
       {
         type: 'line',
